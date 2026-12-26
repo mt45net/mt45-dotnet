@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Description>Read-only bid/ask snapshots for MT4 and MT5 with MT45.NET</Description>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(MT45_SDK)' != ''">
+    <DefineConstants>$(DefineConstants);WITH_MT45</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MT45_SDK)' != ''">
+    <Compile Include="$(MT45_SDK)/bindings/csharp/Mt45NativeClient.cs" Link="Vendor/Mt45NativeClient.cs" />
+    <None Include="$(MT45_SDK)/native_win_x64/mt45_native_win_x64.dll"
+          Link="mt45_native_win_x64.dll" CopyToOutputDirectory="PreserveNewest" Condition="'$(OS)' == 'Windows_NT'" />
+    <None Include="$(MT45_SDK)/native_linux_arm64/libmt45_native_linux_arm64.so"
+          Link="libmt45_native_linux_arm64.so" CopyToOutputDirectory="PreserveNewest" Condition="'$(OS)' != 'Windows_NT'" />
+  </ItemGroup>
+</Project>
