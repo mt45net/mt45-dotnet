@@ -23,7 +23,7 @@ This synthetic snapshot can drive a dashboard unit test. `Mid` is the midpoint a
 
 ## Connect to a demo server
 
-Get [evaluation access and the commercial ZIP](https://mt45.net/). Extract it outside this checkout. `MT45_SDK` must point to the directory containing `bindings` and the native folders. Only use a trusted SDK because its C# file is compiled into your local build.
+Download [`Mt45Direct_SDK_v1.zip` (v4.21.1-LTS)](https://github.com/mt45net/mt45-sdk-docs/releases/latest/download/Mt45Direct_SDK_v1.zip) from [GitHub Releases](https://github.com/mt45net/mt45-sdk-docs/releases/latest) and request an evaluation key at [mt45.net](https://mt45.net/). Extract it outside this checkout. `MT45_SDK` must point to the directory containing `bindings` and the native folders. Only use a trusted SDK because its C# file is compiled into your local build.
 
 **Windows x64 · PowerShell**
 
